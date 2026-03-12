@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Second Brain Notes</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="auth-view" class="view auth-view">
+      <h1>Second Brain</h1>
+      <p>Your daily whiteboard replacement for notes, tasks, and brain dumps.</p>
+      <button id="google-signin-btn" class="primary-btn">Sign in with Google</button>
+      <p id="auth-error" class="error-text" aria-live="polite"></p>
+    </section>
+
+    <section id="app-view" class="view hidden" aria-live="polite">
+      <header class="topbar">
+        <div>
+          <h1>Second Brain</h1>
+          <p id="user-email" class="muted"></p>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+          <button id="logout-btn" class="icon-btn">Logout</button>
+        </div>
+      </header>
+
+      <section class="toolbar">
+        <input id="search-input" type="search" placeholder="Search text or #tag" aria-label="Search notes" />
+        <div class="tabs" role="tablist" aria-label="Note type filters">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="todo">Todo</button>
+          <button class="tab" data-filter="dump">Dump</button>
+          <button class="tab" data-filter="note">Notes</button>
+        </div>
+      </section>
+
+      <section id="notes-list" class="notes-list"></section>
+      <button id="load-more-btn" class="secondary-btn hidden">Load more</button>
+    </section>
+  </main>
+
+  <button id="new-note-btn" class="fab hidden" aria-label="Create new note">＋</button>
+
+  <dialog id="note-dialog" class="note-dialog">
+    <form id="note-form" method="dialog" novalidate>
+      <div id="dialog-normal-mode">
+        <div class="dialog-header">
+          <h2 id="dialog-title">New Note</h2>
+          <button type="button" id="close-dialog-btn" class="icon-btn">✕</button>
+        </div>
+
+        <label>
+          Type
+          <select id="note-type" required>
+            <option value="note">Quick Note</option>
+            <option value="todo">To-Do List</option>
+            <option value="dump">Brain Dump</option>
+          </select>
+        </label>
+
+        <label>
+          Title
+          <input id="note-title" type="text" maxlength="120" placeholder="Untitled" />
+        </label>
+
+        <div id="todo-fields" class="hidden">
+          <label>
+            Due date (optional)
+            <input id="todo-due-date" type="date" />
+          </label>
+          <div class="checklist-controls">
+            <h3>Checklist</h3>
+            <button type="button" id="add-checklist-item-btn" class="secondary-btn">Add item</button>
+          </div>
+          <div id="checklist-items"></div>
+          <p id="todo-progress" class="muted">Progress: 0%</p>
+        </div>
+
+        <label id="body-label">
+          Content
+          <textarea id="note-content" rows="7" placeholder="Capture your thought..."></textarea>
+        </label>
+
+        <label>
+          Tags (comma separated)
+          <input id="note-tags" type="text" placeholder="todo, idea, log" />
+        </label>
+
+        <div class="dialog-actions">
+          <label class="inline-row">
+            <input id="note-pinned" type="checkbox" />
+            Pin note
+          </label>
+          <button id="delete-note-btn" type="button" class="danger-btn hidden">Delete</button>
+          <button id="save-note-btn" type="button" class="primary-btn">Save</button>
+        </div>
+
+        <p id="autosave-status" class="muted small"></p>
+      </div>
+
+      <div id="dialog-dump-mode" class="hidden dump-mode">
+        <div class="dialog-header">
+          <h2>Brain Dump</h2>
+          <button type="button" id="close-dump-btn" class="icon-btn">Done</button>
+        </div>
+        <textarea id="dump-editor" rows="18" placeholder="Free write here..."></textarea>
+        <p class="muted small">Distraction-free mode auto-saves.</p>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="note-card-template">
+    <article class="note-card">
+      <div class="note-card-header">
+        <h3 class="note-title"></h3>
+        <button class="icon-btn pin-btn" title="Pin or unpin">📌</button>
+      </div>
+      <p class="note-meta"></p>
+      <p class="note-content"></p>
+      <ul class="todo-preview hidden"></ul>
+      <div class="tag-list"></div>
+      <div class="note-actions">
+        <button class="secondary-btn edit-btn">Edit</button>
+        <button class="danger-btn delete-btn">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
